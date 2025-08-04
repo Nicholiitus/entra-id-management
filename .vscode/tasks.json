@@ -1,0 +1,137 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Validate Environment",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\scripts\\validate-setup.ps1"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Validates the environment setup for Microsoft 365 Copilot app registration deployment"
+        },
+        {
+            "label": "Deploy App Registration (Dev)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\powershell\\Deploy-AppRegistration.ps1",
+                "-Environment", "dev"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Deploys the app registration to development environment"
+        },
+        {
+            "label": "Deploy App Registration (Prod)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\powershell\\Deploy-AppRegistration.ps1",
+                "-Environment", "prod"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Deploys the app registration to production environment (requires confirmation)"
+        },
+        {
+            "label": "Test App Registration",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\powershell\\Test-AppRegistration.ps1",
+                "-AppId", "${input:appId}",
+                "-Environment", "${input:environment}",
+                "-IncludePermissionTest",
+                "-GenerateReport"
+            ],
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Tests and validates the deployed app registration"
+        },
+        {
+            "label": "Generate Certificates",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}\\scripts\\generate-certificates.ps1",
+                "-AppId", "${input:appId}",
+                "-Environment", "${input:environment}"
+            ],
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": true,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "Generates certificates for secure app authentication"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "appId",
+            "description": "Enter the Application (Client) ID",
+            "type": "promptString"
+        },
+        {
+            "id": "environment",
+            "description": "Select the environment",
+            "type": "pickString",
+            "options": [
+                "dev",
+                "test",
+                "prod"
+            ],
+            "default": "dev"
+        }
+    ]
+}

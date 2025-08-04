@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "appDisplayName": {
+      "value": "Microsoft 365 Copilot Repository Reader"
+    },
+    "appDescription": {
+      "value": "Production app registration for Microsoft 365 Copilot to read repositories securely with full compliance"
+    },
+    "environment": {
+      "value": "prod"
+    },
+    "tags": {
+      "value": {
+        "Purpose": "Microsoft 365 Copilot",
+        "Environment": "Production",
+        "ManagedBy": "Center of Excellence",
+        "SecurityLevel": "High",
+        "ComplianceRequired": "true",
+        "Owner": "IT Security Team",
+        "CostCenter": "IT-001",
+        "DataClassification": "Internal"
+      }
+    },
+    "enableAuditLogging": {
+      "value": true
+    },
+    "certificateThumbprint": {
+      "value": ""
+    }
+  }
+}

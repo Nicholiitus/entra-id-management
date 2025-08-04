@@ -1,0 +1,32 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "appDisplayName": {
+      "value": "Microsoft 365 Copilot Repository Reader - DEV"
+    },
+    "appDescription": {
+      "value": "Development app registration for Microsoft 365 Copilot repository access testing"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "tags": {
+      "value": {
+        "Purpose": "Microsoft 365 Copilot",
+        "Environment": "Development",
+        "ManagedBy": "Center of Excellence",
+        "SecurityLevel": "Medium",
+        "ComplianceRequired": "false",
+        "Owner": "Development Team",
+        "CostCenter": "DEV-001"
+      }
+    },
+    "enableAuditLogging": {
+      "value": false
+    },
+    "certificateThumbprint": {
+      "value": ""
+    }
+  }
+}

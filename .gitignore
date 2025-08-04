@@ -1,0 +1,73 @@
+# Entra ID / Azure AD Repository .gitignore
+
+# Sensitive files - NEVER commit these
+*.pfx
+*.p12
+*.key
+*.pem
+*-config.json
+deployment-info-*.json
+validation-report-*.html
+
+# Certificate files (keep .cer for reference but not private keys)
+*.crt
+*.pfx
+
+# PowerShell sensitive data
+*.xml
+*credential*
+*secret*
+*password*
+
+# Azure configuration
+.azure/
+azureauth.json
+
+# Environment specific files
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+
+# IDE files
+.vscode/settings.json
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Node modules (if using Node.js tools)
+node_modules/
+
+# PowerShell modules cache
+PSModuleCache/
+
+# Backup files
+*.bak
+*.backup
+
+# Test results
+TestResults/
+*.trx
+
+# Build outputs
+bin/
+obj/
+dist/
+build/
