@@ -1,0 +1,259 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Initialize Entra CoE ABU (Dev)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\automation-framework\\Initialize-EntraCoEABU.ps1",
+                "-Environment",
+                "dev",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-Location",
+                "eastus"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "Initialize the complete Entra ID Center of Excellence ABU framework for development environment",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Initialize Entra CoE ABU (Prod)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\automation-framework\\Initialize-EntraCoEABU.ps1",
+                "-Environment",
+                "prod",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-Location",
+                "eastus"
+            ],
+            "group": "build",
+            "detail": "Initialize the complete Entra ID Center of Excellence ABU framework for production environment (requires admin approval)",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Deploy Governance Policies (Baseline)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\governance-policies\\Deploy-CorePolicies.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-PolicySet",
+                "baseline"
+            ],
+            "group": "build",
+            "detail": "Deploy baseline governance policies including Conditional Access",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Deploy Governance Policies (Complete)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\governance-policies\\Deploy-CorePolicies.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-PolicySet",
+                "complete"
+            ],
+            "group": "build",
+            "detail": "Deploy complete governance policies including CA, Identity Protection, and Access Reviews",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Setup Monitoring & Analytics",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\monitoring-analytics\\Setup-Monitoring.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-Location",
+                "eastus"
+            ],
+            "group": "build",
+            "detail": "Setup comprehensive monitoring, alerting, and analytics for Entra ID",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Deploy Security Baselines (Standard)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\security-compliance\\Deploy-SecurityBaselines.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-SecurityLevel",
+                "standard"
+            ],
+            "group": "build",
+            "detail": "Deploy standard security baselines for passwords, authentication, and compliance",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Deploy Security Baselines (Enhanced)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\security-compliance\\Deploy-SecurityBaselines.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-SecurityLevel",
+                "enhanced"
+            ],
+            "group": "build",
+            "detail": "Deploy enhanced security baselines with stricter policies and controls",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Deploy Security Baselines (Maximum)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\entra-coe-abu\\security-compliance\\Deploy-SecurityBaselines.ps1",
+                "-Environment",
+                "${input:environment}",
+                "-TenantId",
+                "de96b383-5f31-4895-9b41-88f3b7435919",
+                "-SecurityLevel",
+                "maximum"
+            ],
+            "group": "build",
+            "detail": "Deploy maximum security baselines for highest security environments",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Validate CoE ABU Health",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "Write-Host 'Running Entra ID CoE ABU Health Check...'; Get-MgContext; Get-MgApplication -Filter \"displayName eq 'EntraCoE-IdentityLifecycle-${input:environment}'\" | Select-Object DisplayName, AppId, CreatedDateTime"
+            ],
+            "group": "test",
+            "detail": "Validate the health and configuration of the CoE ABU components",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Generate CoE ABU Status Report",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$reportPath = '.\\reports\\CoE-ABU-Status-$(Get-Date -Format \"yyyyMMdd-HHmmss\").html'; $apps = Get-MgApplication -Filter \"startswith(displayName,'EntraCoE')\"; $html = \"<h1>CoE ABU Status Report</h1><p>Generated: $(Get-Date)</p><ul>\"; foreach($app in $apps) { $html += \"<li>$($app.DisplayName) - $($app.AppId)</li>\" }; $html += \"</ul>\"; Set-Content -Path $reportPath -Value $html; Write-Host \"Report generated: $reportPath\"; Start-Process $reportPath"
+            ],
+            "group": "test",
+            "detail": "Generate a comprehensive status report for the CoE ABU",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Open CoE ABU Documentation",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "Start-Process '${workspaceFolder}\\entra-coe-abu\\README.md'"
+            ],
+            "group": "build",
+            "detail": "Open the Entra ID Center of Excellence ABU documentation",
+            "problemMatcher": "$msCompile"
+        },
+        {
+            "label": "Cleanup CoE ABU (Dev Only)",
+            "type": "shell",
+            "command": "pwsh.exe",
+            "args": [
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "if ('${input:environment}' -eq 'dev') { Write-Host 'Removing dev CoE ABU components...'; Get-MgApplication -Filter \"startswith(displayName,'EntraCoE') and endswith(displayName,'-dev')\" | ForEach-Object { Write-Host \"Removing: $($_.DisplayName)\"; Remove-MgApplication -ApplicationId $_.Id -Confirm:$false } } else { Write-Host 'Cleanup only allowed for dev environment' -ForegroundColor Red }"
+            ],
+            "group": "build",
+            "detail": "Cleanup and remove CoE ABU components (development environment only)",
+            "problemMatcher": "$msCompile"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "environment",
+            "description": "Select target environment",
+            "type": "pickString",
+            "options": [
+                "dev",
+                "test", 
+                "prod"
+            ],
+            "default": "dev"
+        },
+        {
+            "id": "securityLevel",
+            "description": "Select security baseline level",
+            "type": "pickString",
+            "options": [
+                "standard",
+                "enhanced",
+                "maximum"
+            ],
+            "default": "enhanced"
+        },
+        {
+            "id": "policySet",
+            "description": "Select governance policy set",
+            "type": "pickString",
+            "options": [
+                "baseline",
+                "advanced",
+                "complete"
+            ],
+            "default": "baseline"
+        }
+    ]
+}

@@ -1,0 +1,208 @@
+{
+  "metadata": {
+    "name": "Web Application Template",
+    "version": "1.0.0",
+    "description": "Standard web application registration template for OpenID Connect authentication",
+    "author": "Entra ID CoE Team",
+    "created": "2025-08-04",
+    "updated": "2025-08-04",
+    "category": "app-registration",
+    "securityLevel": "standard",
+    "environment": ["dev", "test", "prod"],
+    "tags": ["web-app", "oidc", "spa"]
+  },
+  "parameters": {
+    "required": [
+      "appName",
+      "environment",
+      "redirectUris"
+    ],
+    "optional": [
+      "logoutUri",
+      "homePageUrl",
+      "termsOfServiceUrl",
+      "privacyStatementUrl"
+    ]
+  },
+  "configuration": {
+    "application": {
+      "displayName": "{{appName}}-{{environment}}",
+      "signInAudience": "AzureADMyOrg",
+      "description": "Web application for {{appName}} in {{environment}} environment",
+      "groupMembershipClaims": "SecurityGroup",
+      "optionalClaims": {
+        "idToken": [
+          {
+            "name": "upn",
+            "essential": false
+          },
+          {
+            "name": "email",
+            "essential": true
+          }
+        ],
+        "accessToken": [
+          {
+            "name": "groups",
+            "essential": false
+          }
+        ]
+      },
+      "requiredResourceAccess": [
+        {
+          "resourceAppId": "00000003-0000-0000-c000-000000000000",
+          "resourceAccess": [
+            {
+              "id": "e1fe6dd8-ba31-4d61-89e7-88639da4683d",
+              "type": "Scope"
+            },
+            {
+              "id": "64a6cdd6-aab1-4aaf-94b8-3cc8405e90d0",
+              "type": "Scope"
+            }
+          ]
+        }
+      ]
+    },
+    "web": {
+      "redirectUris": "{{redirectUris}}",
+      "logoutUrl": "{{logoutUri}}",
+      "homePageUrl": "{{homePageUrl}}",
+      "implicitGrantSettings": {
+        "enableAccessTokenIssuance": false,
+        "enableIdTokenIssuance": true
+      }
+    },
+    "tags": [
+      "CoE-Managed",
+      "Web-Application",
+      "{{environment}}",
+      "OIDC"
+    ]
+  },
+  "security": {
+    "certificateAuthentication": {
+      "required": false,
+      "generate": true,
+      "keySize": 2048,
+      "validityMonths": 12
+    },
+    "secretSettings": {
+      "allowSecrets": true,
+      "secretExpirationMonths": 6,
+      "rotationPolicy": "automatic"
+    },
+    "conditionalAccess": {
+      "requireMFA": true,
+      "requireCompliantDevice": false,
+      "blockLegacyAuth": true,
+      "sessionControls": {
+        "signInFrequency": {
+          "value": 8,
+          "type": "hours"
+        }
+      }
+    }
+  },
+  "compliance": {
+    "dataClassification": "internal",
+    "retentionPolicy": "standard",
+    "auditLevel": "standard",
+    "privacyImpactAssessment": false
+  },
+  "monitoring": {
+    "enableSignInLogs": true,
+    "enableAuditLogs": true,
+    "alerting": {
+      "failedSignInThreshold": 10,
+      "riskySignInAlert": true,
+      "unusualLocationAlert": true
+    },
+    "reporting": {
+      "weeklyUsageReport": true,
+      "monthlySecurityReport": true
+    }
+  },
+  "deployment": {
+    "approvalRequired": {
+      "dev": false,
+      "test": true,
+      "prod": true
+    },
+    "rollbackPlan": {
+      "automaticRollback": true,
+      "rollbackTriggers": [
+        "high_error_rate",
+        "authentication_failures"
+      ]
+    },
+    "testing": {
+      "unitTests": true,
+      "integrationTests": true,
+      "securityTests": true,
+      "performanceTests": false
+    }
+  },
+  "validation": {
+    "prerequisites": [
+      "Microsoft Graph PowerShell SDK installed",
+      "Application.ReadWrite.All permission granted",
+      "Valid redirect URIs provided",
+      "Environment-specific configuration validated"
+    ],
+    "postDeployment": [
+      "Verify application can authenticate users",
+      "Test token claims and scopes",
+      "Validate conditional access policies",
+      "Check audit log entries",
+      "Confirm certificate installation (if applicable)"
+    ],
+    "healthChecks": [
+      {
+        "name": "Authentication Test",
+        "frequency": "daily",
+        "endpoint": "/health/auth",
+        "expectedResponse": 200
+      },
+      {
+        "name": "Token Validation",
+        "frequency": "hourly",
+        "method": "validateJWT",
+        "criticalAlert": true
+      }
+    ]
+  },
+  "documentation": {
+    "setupGuide": "docs/web-app-setup.md",
+    "troubleshooting": "docs/web-app-troubleshooting.md",
+    "apiReference": "docs/web-app-api.md",
+    "securityGuidelines": "docs/web-app-security.md"
+  },
+  "examples": {
+    "deploymentCommand": "./Deploy-AppTemplate.ps1 -Template 'web-app' -AppName 'MyWebApp' -Environment 'dev' -RedirectUris @('https://localhost:3000/auth/callback', 'https://myapp.dev.company.com/auth/callback')",
+    "configurationSample": {
+      "appName": "CustomerPortal",
+      "environment": "prod",
+      "redirectUris": [
+        "https://portal.company.com/auth/callback",
+        "https://portal.company.com/silent-renew"
+      ],
+      "logoutUri": "https://portal.company.com/logout",
+      "homePageUrl": "https://portal.company.com",
+      "termsOfServiceUrl": "https://company.com/terms",
+      "privacyStatementUrl": "https://company.com/privacy"
+    }
+  },
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2025-08-04",
+      "changes": [
+        "Initial template creation",
+        "Standard OIDC configuration",
+        "Security baseline implementation",
+        "Monitoring and compliance setup"
+      ]
+    }
+  ]
+}
